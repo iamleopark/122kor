@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-2 기말고사 문학 암기장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7EE;
+  --paper-deep:#F3ECDC;
+  --ink:#33302A;
+  --ink-soft:#6B655A;
+  --red:#D8402F;
+  --blue:#2456A6;
+  --green:#3E7A3E;
+  --hl-yellow:#FFE84D;
+  --hl-pink:#FFB8C6;
+  --hl-green:#C6EFA5;
+  --hl-blue:#BFE0FF;
+  --card:#FFFDF7;
+  --line:rgba(80,110,150,.16);
+  --shadow:0 2px 10px rgba(60,50,30,.10), 0 12px 32px rgba(60,50,30,.08);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  color:var(--ink);
+  background-color:var(--paper-deep);
+  background-image:
+    linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--line) 31px 32px);
+  line-height:1.65;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 90px}
+
+/* ===== 헤더 ===== */
+header.masthead{padding:64px 8px 30px;text-align:left}
+.eyebrow{
+  font-family:'Nanum Pen Script',cursive;font-size:1.5rem;color:var(--red);
+  letter-spacing:1px;transform:rotate(-1.5deg);display:inline-block;
+}
+h1.title{
+  font-family:'Gowun Batang',serif;font-weight:700;
+  font-size:clamp(2rem,6vw,3.1rem);line-height:1.25;letter-spacing:-.5px;
+}
+h1.title .pen-under{position:relative;white-space:nowrap}
+h1.title .pen-under::after{
+  content:"";position:absolute;left:-2%;right:-3%;bottom:2px;height:.42em;
+  background:var(--hl-yellow);z-index:-1;transform:rotate(-1deg);
+  border-radius:2px;opacity:.9;
+}
+.sub{margin-top:14px;color:var(--ink-soft);font-size:.95rem}
+.sub b{color:var(--blue)}
+
+/* ===== 진도 바 ===== */
+.progress-strip{
+  margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--card);border:1.5px solid rgba(60,50,30,.14);border-radius:999px;
+  padding:10px 22px;box-shadow:var(--shadow);width:fit-content;max-width:100%;
+}
+.progress-strip .hand{font-family:'Nanum Pen Script',cursive;font-size:1.35rem;color:var(--ink-soft)}
+#doneCount{font-weight:900;color:var(--red);font-size:1.1rem}
+.bar{width:120px;height:10px;background:#EAE2CE;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#F2B23C,#D8402F);border-radius:99px;transition:width .4s}
+
+/* ===== 탭 내비 ===== */
+nav.tabs{
+  position:sticky;top:0;z-index:50;margin:34px -20px 40px;padding:10px 20px;
+  background:rgba(251,247,238,.92);backdrop-filter:blur(8px);
+  border-top:1.5px solid rgba(60,50,30,.10);border-bottom:1.5px solid rgba(60,50,30,.10);
+}
+nav.tabs .row{display:flex;gap:8px;overflow-x:auto;max-width:940px;margin:0 auto;scrollbar-width:none}
+nav.tabs .row::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;border:1.5px solid rgba(60,50,30,.2);background:var(--card);
+  color:var(--ink);border-radius:999px;padding:7px 15px;font-size:.86rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap;
+}
+.tab:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.tab.active{background:var(--ink);color:#FBF7EE;border-color:var(--ink)}
+.tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.tab.active .dot{outline:2px solid rgba(251,247,238,.5);outline-offset:1px}
+
+/* ===== 지문 섹션(공책 스프레드) ===== */
+section.piece{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  border:1.5px solid rgba(60,50,30,.12);
+  margin-bottom:54px;overflow:hidden;position:relative;
+  scroll-margin-top:80px;
+}
+section.piece::before{ /* 빨간 세로 마진선 */
+  content:"";position:absolute;top:0;bottom:0;left:56px;width:1.5px;
+  background:rgba(216,64,47,.30);
+}
+.piece-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:26px 30px 18px 78px;border-bottom:2px dashed rgba(60,50,30,.14);
+}
+.piece-no{
+  font-family:'Gowun Batang',serif;font-weight:700;font-size:.8rem;color:#fff;
+  background:var(--ink);border-radius:8px;padding:3px 10px;letter-spacing:1px;
+}
+.piece-title{font-family:'Gowun Batang',serif;font-weight:700;font-size:clamp(1.35rem,3.4vw,1.8rem);margin-top:8px;line-height:1.3}
+.piece-title small{font-size:.6em;color:var(--ink-soft);font-weight:400;margin-left:8px}
+.meta-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:.75rem;font-weight:700;padding:3px 11px;border-radius:99px;border:1.2px solid}
+.tag.t-red{color:var(--red);border-color:rgba(216,64,47,.5);background:rgba(216,64,47,.06)}
+.tag.t-blue{color:var(--blue);border-color:rgba(36,86,166,.5);background:rgba(36,86,166,.06)}
+.tag.t-green{color:var(--green);border-color:rgba(62,122,62,.5);background:rgba(62,122,62,.06)}
+.done-btn{
+  flex:0 0 auto;border:2px solid var(--green);background:transparent;color:var(--green);
+  border-radius:12px;padding:8px 14px;font-weight:900;font-size:.85rem;cursor:pointer;
+  font-family:inherit;display:flex;align-items:center;gap:7px;transition:.15s;
+}
+.done-btn .box{
+  width:17px;height:17px;border:2px solid currentColor;border-radius:4px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;
+}
+.done-btn.on{background:var(--green);color:#fff}
+.piece-body{padding:24px 30px 30px 78px}
+
+/* ===== 블록 ===== */
+.block-label{
+  font-family:'Nanum Pen Script',cursive;font-size:1.45rem;color:var(--red);
+  transform:rotate(-1deg);display:inline-block;margin:26px 0 12px;
+}
+.block-label:first-child{margin-top:0}
+.block-label::before{content:"✎ ";opacity:.7}
+
+/* 뒤집기 카드 */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.flip{perspective:1100px;cursor:pointer;height:150px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;
+  border:1.5px solid rgba(60,50,30,.15);box-shadow:0 3px 8px rgba(60,50,30,.08);
+}
+.face.q{background:#FFF;align-items:flex-start;gap:6px}
+.face.q .q-tag{font-size:.68rem;font-weight:900;color:var(--blue);letter-spacing:1px}
+.face.q .q-text{font-weight:700;font-size:.93rem;line-height:1.45}
+.face.q .hint{font-family:'Nanum Pen Script',cursive;color:var(--ink-soft);font-size:1.05rem;margin-top:auto}
+.face.a{background:#2F4A2F;color:#F6F3E8;transform:rotateY(180deg)}
+.face.a .a-text{font-size:.88rem;line-height:1.55}
+.face.a .a-text b{color:#FFE84D}
+.face.a .a-text .red{color:#FF9A8C;font-weight:700}
+
+/* 빈칸 퀴즈 문장 */
+.quiz-line{
+  background:#FFFDF4;border:1.5px dashed rgba(60,50,30,.22);border-radius:10px;
+  padding:12px 16px;margin-bottom:10px;font-size:.92rem;line-height:1.8;cursor:pointer;
+  transition:.15s;
+}
+.quiz-line:hover{border-color:var(--blue)}
+.blank{
+  display:inline-block;min-width:30px;padding:0 10px;margin:0 3px;font-weight:900;
+  background:repeating-linear-gradient(45deg,#EFE7D2 0 6px,#E6DcBE 6px 12px);
+  border-radius:6px;color:transparent;text-align:center;user-select:none;
+}
+.blank.revealed{
+  background:linear-gradient(104deg,transparent 2%,var(--hl-yellow) 8%,var(--hl-yellow) 92%,transparent 98%);
+  color:var(--red);
+}
+.quiz-line .tip{font-family:'Nanum Pen Script',cursive;color:var(--ink-soft);font-size:1.02rem;margin-left:6px}
+
+/* 노트 행(빨펜/파펜 정리) */
+.note-row{display:flex;gap:12px;margin-bottom:9px;align-items:flex-start}
+.note-row .who{
+  flex:0 0 auto;font-family:'Nanum Pen Script',cursive;font-size:1.15rem;
+  padding:1px 10px;border-radius:8px;margin-top:2px;
+}
+.who.blue{color:#fff;background:var(--blue)}
+.who.red{color:#fff;background:var(--red)}
+.who.green{color:#fff;background:var(--green)}
+.note-row p{font-size:.92rem}
+.hl{background:linear-gradient(104deg,transparent 2%,var(--hl-yellow) 6%,var(--hl-yellow) 94%,transparent 98%);padding:0 2px}
+.hl.pink{background:linear-gradient(104deg,transparent 2%,var(--hl-pink) 6%,var(--hl-pink) 94%,transparent 98%)}
+.hl.green{background:linear-gradient(104deg,transparent 2%,var(--hl-green) 6%,var(--hl-green) 94%,transparent 98%)}
+.hl.blue{background:linear-gradient(104deg,transparent 2%,var(--hl-blue) 6%,var(--hl-blue) 94%,transparent 98%)}
+.pen-red{color:var(--red);font-weight:700}
+.pen-blue{color:var(--blue);font-weight:700}
+.pen-green{color:var(--green);font-weight:700}
+
+/* 표 */
+table.mem{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0 10px}
+table.mem th{
+  background:var(--ink);color:#FBF7EE;padding:9px 12px;text-align:left;font-weight:700;
+}
+table.mem td{border:1.2px solid rgba(60,50,30,.18);padding:9px 12px;background:#fff;line-height:1.55}
+table.mem td:first-child{background:var(--paper);font-weight:700;white-space:nowrap}
+table.mem tr:nth-child(even) td{background:#FCFAF3}
+
+/* 스티커 메모 */
+.sticky{
+  background:var(--sticky,#F6E28B);padding:14px 18px;border-radius:4px 4px 18px 4px;
+  box-shadow:2px 4px 10px rgba(60,50,30,.18);transform:rotate(-.5deg);
+  font-size:.9rem;margin:22px 0 30px;position:relative;
+}
+.sticky::before{
+  content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(2deg);
+  width:56px;height:16px;background:rgba(200,190,150,.5);border:1px solid rgba(120,110,80,.25);
+}
+.sticky b{color:var(--red)}
+.sticky .hand{font-family:'Nanum Pen Script',cursive;font-size:1.2rem;display:block;margin-top:6px;color:#5a4a10}
+
+/* 종합 비교 대형 카드 */
+.versus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:10px 0}
+.vs-card{border-radius:12px;padding:16px 18px;color:#fff;box-shadow:var(--shadow)}
+.vs-card h4{font-family:'Gowun Batang',serif;font-size:1.05rem;margin-bottom:8px}
+.vs-card .stance{font-family:'Nanum Pen Script',cursive;font-size:1.35rem;display:block;margin-bottom:6px}
+.vs-card ul{list-style:none;font-size:.85rem}
+.vs-card li{padding-left:14px;position:relative;margin-bottom:4px}
+.vs-card li::before{content:"—";position:absolute;left:0;opacity:.7}
+.vs-c1{background:#7A4A2B}.vs-c2{background:#2B4A7A}.vs-c3{background:#3E6B3E}
+
+/* 심볼 대응(백설이) */
+.symbol-map{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
+.sym{
+  background:#fff;border:1.5px solid rgba(60,50,30,.2);border-radius:10px;
+  padding:8px 13px;font-size:.85rem;box-shadow:0 2px 6px rgba(60,50,30,.08);
+}
+.sym b{display:block;font-size:.95rem}
+.sym span{color:var(--ink-soft);font-size:.8rem}
+.arrow{font-family:'Nanum Pen Script',cursive;color:var(--red);font-size:1.3rem}
+
+footer{padding:40px 8px 20px;text-align:center;color:var(--ink-soft);font-size:.82rem}
+footer .hand{font-family:'Nanum Pen Script',cursive;font-size:1.4rem;color:var(--red);display:block;margin-bottom:6px}
+
+@media (max-width:640px){
+  section.piece::before{left:18px}
+  .piece-head{padding:22px 18px 16px 40px;flex-direction:column;gap:12px}
+  .piece-body{padding:20px 18px 26px 40px}
+  .flip{height:auto;min-height:150px}
+  .flip .face{position:relative;min-height:150px}
+  .flip .face.a{position:absolute;inset:0;min-height:0}
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <span class="eyebrow">1-2 기말고사 범위 · 필기 강조 포인트 총정리</span>
+  <h1 class="title"><span class="pen-under">문학 암기장</span></h1>
+  <p class="sub">59장 필기 전사해서 뽑은 <b>진짜 강조된 것들만</b> 모았어. <b class="pen-blue">파란 카드</b>는 클릭하면 정답 뒤집히고, <b class="pen-red">점선 박스</b>도 클릭하면 형광펜 쫙 그어지면서 정답 등장! 외운 지문은 우측 위 <b>외웠다!</b> 버튼 체크 🔥</p>
+  <div class="progress-strip">
+    <span class="hand">오늘의 암기 진도:</span>
+    <span class="bar"><i id="doneBar"></i></span>
+    <span id="doneCount">0 / 9</span>
+    <span class="hand">지문 완료</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="지문 바로가기">
+  <div class="row" id="tabRow"></div>
+</nav>
+
+<main id="content">
+
+<!-- ═══════════ 1. 남신의주 유동 박시봉 방 ═══════════ -->
+<section class="piece" id="p1" data-piece="남신의주">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 1 · 시</span>
+      <h2 class="piece-title">남신의주 유동 박시봉 방 <small>백석</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">자유시 · 서정시</span>
+        <span class="tag t-blue">고백적 · 성찰적 · 의지적</span>
+        <span class="tag t-green">객관적 상관물 ★</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">주제 · 특징 4가지 (암기 필수)</span>
+    <div class="quiz-line"><b>주제</b> : 가족이 해체된 삶의 고통(<span class="blank" data-a="상실감">상실감</span>)과 새로운 삶을 향한 다짐(<span class="blank" data-a="극복의지">극복의지</span>)<span class="tip">← 클릭!</span></div>
+    <div class="quiz-line">① 평안도 <span class="blank" data-a="방언">방언</span> + 향토적 소재 사용 ② <span class="blank" data-a="편지 형식">편지 형식</span>으로 자신의 근황을 드러냄 ③ 정서의 변화 + 상징적 소재(<span class="blank" data-a="갈매나무">갈매나무</span>) ④ 산문적 서술 + <span class="blank" data-a="‘~것이었다’">~것이었다</span> 종결로 독특한 리듬감</div>
+
+    <span class="block-label">시상 전개 = 정서 그래프 (기승전결)</span>
+    <table class="mem">
+      <tr><th>구간</th><th>내용</th><th>정서</th></tr>
+      <tr><td>1~8행</td><td>가족과 떨어져 쓸쓸해함 / '박시봉 방' 셋방살이 시작</td><td>외로움 · 쓸쓸함 <b class="pen-red">(하강)</b></td></tr>
+      <tr><td>9~19행</td><td>지나온 삶에 부끄러움 — '쌔김질'=성찰, 회한의 정서</td><td>좌절 · 절망 <b class="pen-red">(최저점)</b></td></tr>
+      <tr><td><span class="hl">20행 '그러나'</span></td><td><b>★시상의 전환★</b> '고개를 들어' = 시선 아래→위, 상승 이미지</td><td>절망 → 희망 <b class="pen-green">(태도 변화)</b></td></tr>
+      <tr><td>20~23행</td><td>나를 이끄는 <b>운명</b>에 대한 인식 (운명론적 인식)</td><td>깨달음</td></tr>
+      <tr><td>24~32행</td><td>감정의 정화('앙금이 되어 가라앉고') → <b>갈매나무</b> 생각하며 새 삶 다짐</td><td>안정 · 의지 <b class="pen-green">(상승)</b></td></tr>
+    </table>
+    <div class="sticky"><b>제일 세게 강조된 필기!</b> '그러나' = 시상의 전환 · 절망→희망. 갈매나무 = <b>객관적 상관물</b> — 추상적 정서(의지적 삶 지향)를 구체적 사물로 시각화. 화자와 상관물을 <b>동일시</b> / '굳고 정한' = 굳세고 맑고 깨끗한 → "흔하지 않은, 굳세고 올바르게 사는 삶을 살겠다"<span class="hand">→ 어려운 상황에서 현실에 굴복하지 않겠다는 소극적 저항!</span></div>
+
+    <span class="block-label">방언 · 고어 (뜻풀이 그대로)</span>
+    <div class="quiz-line">'바람 세인' = <span class="blank" data-a="시적 허용">시적 허용</span>(센을 늘여 씀) / <span class="blank" data-a="삿">삿</span>=삿자리 / <span class="blank" data-a="쥔을 붙이다">쥔을 붙이다</span>=주인집에 세 들다 / <span class="blank" data-a="나줏손">나줏손</span>=저녁 무렵 / <span class="blank" data-a="어니">어니</span>=어느 / <span class="blank" data-a="섶">섶</span>=옆 / <span class="blank" data-a="북덕불">북덕불</span>, 딜 옹배기=작은 질그릇<span class="tip">← 클릭!</span></div>
+    <div class="note-row"><span class="who blue">필기</span><p>방언·향토 소재의 효과 2가지 : ① <span class="hl">토속적인 정감</span> ② 식민지 지배하에서도 <span class="hl green">우리 고유의 언어와 전통을 지키려는 의지</span> ← 문학사적 가치 문제 단골!</p></div>
+    <div class="note-row"><span class="who blue">필기</span><p>제목 = 편지 봉투 발신인 주소 (남신의주=지역 · 유동=동네 · 박시봉=집 주인 · 방=거처) → 독자가 화자의 지인이 된 듯 <span class="hl">몰입 · 공감</span></p></div>
+    <div class="note-row"><span class="who red">비교</span><p>현진건 〈고향〉과 비교 : 둘 다 일제의 수탈로 고향을 잃은 <span class="hl">민족의 비극</span>을 형상화 → 시대의 아픔을 고발, 삶의 근본 가치를 성찰하게 한다는 <span class="hl">문학사적 가치</span> 공유</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 2. 고향 ═══════════ -->
+<section class="piece" id="p2" data-piece="고향">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 2 · 소설</span>
+      <h2 class="piece-title">고향 <small>현진건</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">단편 소설</span>
+        <span class="tag t-blue">액자식 구성 ★</span>
+        <span class="tag t-green">1인칭 관찰자 시점 ★</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">주제 · '나'의 인식 변화 3단계 (일치 문제 단골!)</span>
+    <div class="quiz-line"><b>주제</b> : 일제의 수탈로 인한 <span class="blank" data-a="민족의 비참한 삶">민족의 비참한 삶</span> — 일반적 고향='그리움'인데 이 작품은 <span class="blank" data-a="상실감">상실감</span> (고향의 아이러니!)<span class="tip">← 클릭!</span></div>
+    <div class="flip-grid">
+      <div class="flip" tabindex="0" role="button" aria-label="인식 변화 1단계 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">STEP 1</span><span class="q-text">"나는 쌀쌀하게 그의 시선을 피해 버렸다"<br>→ '나'의 인식은?</span><span class="hint">클릭해서 확인!</span></div>
+          <div class="face a"><p class="a-text"><b>부정적</b> — '주적대는 꼴이 어쭙잖고 밉살스러움'. 처음엔 마음을 열지 않음</p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="인식 변화 2단계 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">STEP 2</span><span class="q-text">"웃기보다 찡그리기에 가장 적당한 얼굴"<br>→ '나'의 인식은?</span><span class="hint">클릭해서 확인!</span></div>
+          <div class="face a"><p class="a-text"><b>연민</b> — 반감이 풀려짐. '그'가 고생해 왔음 → 조선민족의 힘겨운 삶 암시</p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="인식 변화 3단계 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">STEP 3</span><span class="q-text">"자, 우리 술이나 마저 먹읍시다"<br>→ '나'의 인식은?</span><span class="hint">클릭해서 확인!</span></div>
+          <div class="face a"><p class="a-text"><b>공감</b> (민족적 공감) — 매개물은 <b class="red">정종(술)</b>. 동병상련(피차일반)!</p></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="block-label">서술상 특징 3종 (표현상 문제 단골)</span>
+    <table class="mem">
+      <tr><th>기법</th><th>내용 · 효과</th></tr>
+      <tr><td><span class="hl">액자식 구성</span></td><td>외화('나'의 시점) 안에 내화('그'의 사연) — 대화로 전달 → <b>이야기의 신뢰도 상승</b></td></tr>
+      <tr><td><span class="hl">1인칭 관찰자</span></td><td>지식인 '나'의 인식 변화(무관심→연민→공감)로 주제 드러내고 <b>독자의 공감 유도</b></td></tr>
+      <tr><td><span class="hl">아리랑 결말</span></td><td>① 당시 시대상(사회상)을 집약적으로 제시 ② 일제강점기 현실에 대한 한탄·비판을 풍자적으로 → <b>주제 심화 · 현실감 부여</b></td></tr>
+    </table>
+
+    <span class="block-label">'그'의 이동 경로 (지도 활동)</span>
+    <div class="quiz-line">고향(K군 H리) → ①<span class="blank" data-a="서간도">서간도</span>(아버지→어머니 사망) → ②<span class="blank" data-a="신의주·안동현">신의주·안동현</span>(품팔이) → ③<span class="blank" data-a="일본">일본</span>(구주 탄광 · 대판 철공장) → ④고향(혼인 말 있던 여자와 해후) → ⑤<span class="blank" data-a="서울">서울</span>(일자리 구하러)<span class="tip">← 클릭!</span></div>
+    <div class="note-row"><span class="who red">핵심</span><p>"음산하고 비참한 <span class="hl">조선의 얼굴</span>" = '그'의 얼굴 = 주권을 상실한 조선, 우리 민족의 모습 (<b>전형성</b>) — 원래 제목이 「'그'의 얼굴」!</p></div>
+    <div class="note-row"><span class="who blue">필기</span><p><b>2중 수탈</b> : 동양척식회사(동척, 1908년 일제 국책회사) 소작료 ① → 중간 소작인 ② → 실작인 손에는 소출의 삼 할도 안 남음 / "세상이 뒤바뀌자" = 우리나라가 일본 식민지가 됨</p></div>
+    <div class="note-row"><span class="who blue">필기</span><p>아리랑 4연 : 볏섬→<span class="hl pink">신작로</span>(수탈당하는 농토) / 친구→<span class="hl pink">감옥</span>(지식인 탄압) / 노인→<span class="hl pink">공동묘지</span>(망국의 한) / 계집→<span class="hl pink">유곽</span>(유린되는 여성) — 사회상 4면!</p></div>
+
+    <span class="block-label">어휘 (빨간 펜으로 강조된 것들)</span>
+    <div class="quiz-line"><span class="blank" data-a="주적대다">주적대다</span>=주책없이 잘난 체하며 떠들다 / <span class="blank" data-a="기진야도">기진야도</span>=싸구려 여인숙(일본어) / <span class="blank" data-a="주접">주접</span>=한때 머물러 삶 / <span class="blank" data-a="대판">대판</span>=오사카 / <span class="blank" data-a="구주">구주</span>=규슈 / 동병상련(同病相憐)=어려운 처지끼리 서로 가엽게 여김<span class="tip">← 클릭!</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 3. 노찬성과 에반 ═══════════ -->
+<section class="piece" id="p3" data-piece="노찬성">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 3 · 소설</span>
+      <h2 class="piece-title">노찬성과 에반 <small>김애란</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">단편 소설 (2000년대)</span>
+        <span class="tag t-blue">전지적 작가 시점 ★</span>
+        <span class="tag t-green">책임과 용서의 우화 ★</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">주제 · 줄거리 뼈대</span>
+    <div class="quiz-line"><b>주제</b> : 진정한 관계와 <span class="blank" data-a="책임감">책임감</span>에 대한 성찰 (책임과 <span class="blank" data-a="용서">용서</span>의 우화)<span class="tip">← 클릭!</span></div>
+    <div class="quiz-line">아버지 사고(고의 사고 의심 → <span class="blank" data-a="보험금 미지급">보험금 미지급</span>) → 에반 구조(악몽 안 꿈) → 에반 암 → 안락사 비용 십만 원 = 전단지 아르바이트(십일만 사천 원) → 상중 휴무로 유예 → 휴대 전화에 <span class="blank" data-a="탕진">탕진</span>(유심→필름→케이스) → 에반 실종 → 피 새는 자루 <span class="blank" data-a="끝내 확인하지 않음">끝내 확인하지 않음</span> = 열린 결말<span class="tip">← 클릭!</span></div>
+
+    <span class="block-label">서술상 특징 5종 (제일 많이 강조된 표!)</span>
+    <div class="flip-grid">
+      <div class="flip" tabindex="0" role="button" aria-label="전지적 작가 시점 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">서술 1</span><span class="q-text">인물의 심리를 직접 제시하는 시점은?</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text"><b>전지적 작가 시점</b> — "긍지와 보람을 느꼈다", "묘한 안도를 느꼈다" 등 심리 직접 서술</p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="발화와 독백 표기 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">서술 2</span><span class="q-text">발화 vs 독백 표기법은?</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text">발화 = <b>줄표(―)</b> / 독백 = <b class="red">작은따옴표(' ')</b> — 표기 문제로 자주 나옴!</p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="비극 서술 회피 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">서술 3</span><span class="q-text">아버지의 비극을 "두 해 전 아버지를 잃었다"로만 처리 — 왜?</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text">비극적 상황을 <b>구체적으로 서술하지 않음</b> — 아버지의 '고의 사고'와 에반의 죽음이 <b class="red">반복(거울상) 구조</b></p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="복선 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">서술 4</span><span class="q-text">냉장 트럭이 쏜살같이 지나갔다, 집이 어둡고 고요했다 → ?</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text"><b>복선</b> — 뒤에 일어날 사건을 미리 암시 → <b class="red">불길한 분위기 조성</b></p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="열린 결말 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">서술 5</span><span class="q-text">에반의 행방·자루 속물을 밝히지 않은 결말의 효과 2가지는?</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text"><b>열린 결말</b> — ① 독자에게 <b>여운</b> ② 독자의 <b class="red">능동성(해석 참여)</b> 강조</p></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="block-label">상징 · 대비</span>
+    <div class="note-row"><span class="who blue">필기</span><p><b>휴대 전화</b> = 또래 대비 위축·소외 / <span class="hl">소비 욕구</span> / <span class="hl">관심사의 이동</span>(에반 → 휴대 전화). 구형 휴대 전화 = <span class="hl pink">누군가 쓰다 버린 물건</span> → 에반의 유기와 평행!</p></div>
+    <div class="note-row"><span class="who blue">필기</span><p><b>자루</b> = 에반의 비극적 사건 암시 / <b>대비</b> = 집(불 꺼짐·혼자) ↔ 휴게소(불 켜짐·사람 많음), 구형 폰 ↔ 또래의 스마트폰 / 대리점 유리문 = <span class="hl">찬성을 유혹하는 물질적 풍요의 공간</span></p></div>
+    <div class="note-row"><span class="who green">심리</span><p>찬성 심리 흐름 : 개통 후 <b>찝찝함→호기심</b> → 필름 후 <b>무거움·미안함</b> → 케이스 전 <b>안락사 의심·합리화</b> → 실종 후 <b>미안함·두려움·죄책감</b> — 핵심 키워드는 <span class="hl">자기 합리화</span>!</p></div>
+    <div class="sticky"><b>K-문학 확장</b> : 「노찬성과 에반」은 돌봄 사각지대·빈곤과 노동·무책임한 의료·안락사·동물 유기를 <b>가족 서사로 풀어 냄</b> (사회 문제를 다루는 한국 문학의 가치). 한강 「채식주의자」 2016 부커상(아시아 최초), 천명관 「고래」 2023 최종 후보 — "개별 문학 작품에는 <b>보편성과 특수성이 공존</b>"<span class="hand">→ 소단원 마무리 빈칸 단골!</span></div>
+
+    <span class="block-label">어휘</span>
+    <div class="quiz-line"><span class="blank" data-a="상중(喪中)">상중(喪中)</span>=상제의 몸인 동안 / <span class="blank" data-a="안락사">안락사</span>=회복 가망 없는 중환자의 고통을 덜기 위한 의료 행위(적극적=불허, 소극적=허용) / <span class="blank" data-a="복선">복선</span>=앞으로 일어날 사건을 미리 암시 / <span class="blank" data-a="경건하다">경건하다</span>=공경하며 삼가고 엄숙하다 / 자기합리화=행동을 그럴듯한 이유로 정당화<span class="tip">← 클릭!</span></div>
+  </div>
+</section>
+<!-- ═══════════ 4. 훈민가 ═══════════ -->
+<section class="piece" id="p4" data-piece="훈민가">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 4 · 고전시가</span>
+      <h2 class="piece-title">훈민가 <small>정철</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">가사</span>
+        <span class="tag t-blue">유교적 교화 (목적 문학)</span>
+        <span class="tag t-green">사수 = 군신 · 부자 · 붕우 + 절도/구걸 ★</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">사수별 필기 정리 (★표시된 코어!)</span>
+    <table class="mem">
+      <tr><th>수</th><th>오륜</th><th>필기 포인트</th></tr>
+      <tr><td><b>2수</b> "임금과 백성 사이 하늘과 땅이로되"</td><td><span class="hl">군신유의(君臣有義)</span></td><td>임금=하늘 / 백성=땅 <b class="pen-red">비유·대조</b> · '내의 설운 일' = <b class="pen-blue">애민(愛民)</b> · '살진 미나리 혼자 머그리' = <b class="pen-red">설의법</b></td></tr>
+      <tr><td><b>4수</b> "어버이 사라신 제 섬길 일란 다하여라"</td><td><span class="hl">부자유친(父子有親)</span></td><td><b class="pen-blue">풍수지탄(風樹之嘆)</b> · '섬길 일' = <b class="pen-green">효(孝)</b> · '다하여라' <b class="pen-red">명령·단정 → 실천 강조</b> · '디나간 후면' = 돌아가신 뒤엔 <b>소용없다</b></td></tr>
+      <tr><td><b>10수</b> "남으로 삼긴 중의 벗갓티 유신하랴"</td><td><span class="hl">붕우유신(朋友有信)</span></td><td>친구의 할 말 = <b class="pen-blue">충고(직언)</b> · '유신하랴'·'쉬올가' = <b class="pen-red">설의법</b></td></tr>
+      <tr><td><b>14수</b> "비록 못 니버도 나의 오슬 앗디 마라"</td><td><span class="hl">절도 · 구걸 경계</span></td><td>'앗디 마라' = <b class="pen-red">절도(竊盜) 경계</b> · '비디 마라' = <b class="pen-red">구걸 경계</b> · '때 시른 휘면 고텨 씻기 어려우리' = 사람의 도리에 어긋난 일 하지 말 것 강조</td></tr>
+    </table>
+
+    <span class="block-label">특징 4가지</span>
+    <div class="quiz-line">① 평이·정감 있는 어휘 → 내용의 효과적 전달 ② <span class="blank" data-a="순우리말">순우리말</span> → 백성 배려·이해 ③ <span class="blank" data-a="목적(교훈) 문학">목적(교훈) 문학</span> ④ 유교 원리의 실천 권장 — 화자(교화 의도)→메시지→청자(향촌 질서 확립)<span class="tip">← 클릭!</span></div>
+    <div class="quiz-line"><span class="blank" data-a="사라신 제">사라신 제</span>=살아계실 때 / <span class="blank" data-a="고텨">고텨</span>=다시 / <span class="blank" data-a="삼긴">삼긴</span>=태어난 / <span class="blank" data-a="설우다">설우다</span>=서럽다 / <span class="blank" data-a="앗디">앗디</span>=빼앗아 / <span class="blank" data-a="비디">비디</span>=얻어먹고<span class="tip">← 클릭!</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 5. 만흥 ═══════════ -->
+<section class="piece" id="p5" data-piece="만흥">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 5 · 고전시가</span>
+      <h2 class="piece-title">만흥(漫興) <small>윤선도</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">시조 (연시조)</span>
+        <span class="tag t-blue">자연 VS 세속 대비 ★</span>
+        <span class="tag t-green">안분지족 · 안빈낙도</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">제1수 ~ 제6수 필기 포인트</span>
+    <div class="quiz-line"><b>제1수</b> "산수간 바회 아래 뛰집을 짓노라" : '그 몰론 놈들' = <span class="blank" data-a="명리(영리)를 따르는 사람들 = 세속적">명리(영리)를 따르는 사람들 = 세속적</span> · '어리고 햐암' = 겸손한 자신 표현<span class="tip">← 클릭!</span></div>
+    <div class="quiz-line"><b>제2수</b> "보리밥 풋나물~슬카지 노니노라" : <span class="blank" data-a="소박함">소박함</span> · '부룰 줄이 이시랴' = <span class="blank" data-a="설의법">설의법</span> → <span class="blank" data-a="안빈낙도하는 삶의 즐거움">안빈낙도하는 삶의 즐거움</span><span class="tip">← 클릭!</span></div>
+    <div class="quiz-line"><b>제3수</b> "삼공도곤 낫다 하더니 만승이 이만하랴" : '삼공'=영의정·좌의정·우의정, '만승'=황제 → <span class="blank" data-a="대유법">대유법</span> · <span class="blank" data-a="소부·허유">소부·허유</span>=안빈낙도의 대명사 · <b>임천한흥(林泉閑興)</b> = 자연 속 한가한 흥취에 대한 <span class="blank" data-a="자부심·만족감">자부심·만족감</span><span class="tip">← 클릭!</span></div>
+    <div class="sticky"><b>제6수 최중요 필기!</b> "임군 은혜를 이제 더욱 아노이다" — 자연에서 살게 된 것도 임금님 덕분 = <b>유교적 충의 사상</b>. 은일적 시인에게 남아 있는 유교 충의식 ← 자주 나오는 포인트! / 빨간 화살표 : <b>현대(세속) ≪ 자연</b><span class="hand">→ [자연] VS [세속] 대비가 주제를 드러낸다! (초록=자연, 분홍=세속)</span></div>
+    <div class="quiz-line"><span class="blank" data-a="바회">바회</span>=바위 / <span class="blank" data-a="뛰집">뛰집</span>=초가집 / <span class="blank" data-a="알마초">알마초</span>=알맞게 / <span class="blank" data-a="슬카지">슬카지</span>=실컷 / <span class="blank" data-a="만승(萬乘)">만승(萬乘)</span>=만 대의 수레 → 임금<span class="tip">← 클릭!</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 6. 탄궁가 ═══════════ -->
+<section class="piece" id="p6" data-piece="탄궁가">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 6 · 고전시가</span>
+      <h2 class="piece-title">탄궁가(嘆窮歌) <small>정훈</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">가사</span>
+        <span class="tag t-blue">몰락한 양반의 화자</span>
+        <span class="tag t-green">운명론적 체념 · 수용 ★</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">핵심 기법 5가지 (연두 박스 정리 그대로)</span>
+    <div class="quiz-line">① <span class="blank" data-a="고사 인용">고사 인용</span> → 화자 상황 부각</div>
+    <div class="quiz-line">② <span class="blank" data-a="설의법">설의법</span> 다수 → 가난에 대한 정서</div>
+    <div class="quiz-line">③ 일상적 소재 → 사실적 형상화 · ④ 가난의 <span class="blank" data-a="의인화">의인화</span> → 상황 희화화</div>
+    <div class="quiz-line">⑤ 귀신(궁귀)과의 대화 → <span class="blank" data-a="해학">해학</span><span class="tip">← 클릭!</span></div>
+    <div class="flip-grid">
+      <div class="flip" tabindex="0" role="button" aria-label="고사 인용 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">고사</span><span class="q-text">"안표누공인들 나 같이 비었으며, 원헌간난인들 나 같이 심했을까"</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text"><b>안표누공</b> = 안회의 두루주리가 늘 빔 / <b>원헌간난</b> = 원헌의 가난 → 공자 제자보다 내가 더 가난! <b class="red">대구 · 고사 인용 · 설의법</b></p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="대구 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">대구</span><span class="q-text">"삼순구식(三旬九食)" + "십년에 갓 한번"</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text"><b>삼순구식 = 서른 날에 아홉 끼</b> → 몹시 굶주림 / 십 년에 갓 하나 → 옷·모자 마련 힘듦 = <b class="red">가난의 폭발적 강조</b></p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="설의법 정서 구분 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">설의법</span><span class="q-text">설의법마다 정서가 다르다! "어이 살리" / "부역과 세금은" / "장초의 무지를 부러워하나"</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text">"어이 살리" = <b>원망</b> / "부역과 세금" = <b>근심·걱정</b> / "장초의 무지를 부러워하나" = <b class="red">탄식</b> (아는 게 없어 근심 없는 장초가 부럽다)</p></div>
+        </div>
+      </div>
+      <div class="flip" tabindex="0" role="button" aria-label="궁귀 대화 카드">
+        <div class="flip-inner">
+          <div class="face q"><span class="q-tag">결말</span><span class="q-text">궁귀(窮鬼)와의 대화 — 왜 귀신을 술·음식으로 대접하며 '전송'하려 하나?</span><span class="hint">클릭!</span></div>
+          <div class="face a"><p class="a-text">가난의 귀신 = <b>의인화 + 시적 대상</b> → 가난을 친구처럼 묘사 = <b class="red">역설적 해학</b>! / 구신의 말 : 희로애락 평생 함께, '어디가 뉘 말 듣고 가느냐'(따짐), 공혁(恐嚇)=위협</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky"><b>결말 = 운명론적 수용!</b> "하늘이 만든 이 내 궁을 설마한들 어이하리" / "빈천도 내 분이어니 설워 무엇하리" = 하늘이 정한 가난을 <b>분수로 받아들임</b> (체념적 수용)<span class="hand">→ ★남신의주와 비교 포인트★ : 박시봉방 화자 = 운명 인식 후 극복 의지 / 탄궁가 화자 = 체념적 수용에 머묾! (탄식 단계까지는 정서 비슷)</span></div>
+    <div class="quiz-line"><span class="blank" data-a="부역(賦役)">부역(賦役)</span>=나라에 칠 역 / <span class="blank" data-a="장초(萇楚)">장초(萇楚)</span>=아는 것 없어 근심 없는 처지 / <span class="blank" data-a="궁귀(窮鬼)">궁귀(窮鬼)</span>=가난의 귀신 / <span class="blank" data-a="전송(餞送)">전송(餞送)</span>=예를 갖춰 떠나보냄 / <span class="blank" data-a="빈천(貧賤)">빈천(貧賤)</span>=가난하고 천함 / 싸리피 바랑이=잡초<span class="tip">← 클릭!</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 7. 탄로가 ═══════════ -->
+<section class="piece" id="p7" data-piece="탄로가">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 7 · 고전시가</span>
+      <h2 class="piece-title">탄로가(嘆老歌) <small>우탁</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">시조</span>
+        <span class="tag t-blue">대구 + 의인화 ★</span>
+        <span class="tag t-green">해학적 태도</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+    <span class="block-label">본문 + 기법</span>
+    <div class="quiz-line">"한 손에 막대 잡고 또 한 손에 가시 쥐고 / 늙는 길 가시로 막고 오는 백발 막대로 치려터니 / <b>백발이 제 먼저 알고 지름길로 오더라</b>"<span class="tip">← 시 본문!</span></div>
+    <div class="quiz-line">'늙는 길'·'오는 백발' = <span class="blank" data-a="대구">대구</span> 구조 / 백발이 알고 오다 = <span class="blank" data-a="의인화">의인화</span> → 특징 : ① 대구법·의인법 ② 추상적 대상(늙음·세월)을 <span class="blank" data-a="구체화·시각화">구체화·시각화</span><span class="tip">← 클릭!</span></div>
+    <div class="note-row"><span class="who red">3종 세트</span><p><b>주제</b> = 늙음에 대한 한탄 / <b>상황</b> = 흐르는 세월을 어찌할 수 없는 인간의 마음을 <span class="hl">해학적</span>으로 노래 / <b>태도</b> = 인생무상의 서글픔을 <span class="hl">여유롭게 받아들임</span></p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 8. 백설이 잦아진 골에 ═══════════ -->
+<section class="piece" id="p8" data-piece="백설">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">지문 8 · 고전시가</span>
+      <h2 class="piece-title">백설이 잦아진 골에 <small>이색</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">시조 (고려 말)</span>
+        <span class="tag t-blue">상징 대응 관계 ★★</span>
+        <span class="tag t-green">우국지정(憂國之情)</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">상징 대응표 (이거 그대로 나옴!)</span>
+    <div class="symbol-map">
+      <span class="sym"><b>백설</b><span>= 고려 유신(舊臣)</span></span>
+      <span class="arrow">↔</span>
+      <span class="sym"><b>구름</b><span>= 조선의 신흥 세력 (험함)</span></span>
+      <span class="arrow">→</span>
+      <span class="sym"><b>매화</b><span>= 우국지사 (안 나타남!)</span></span>
+      <span class="arrow">→</span>
+      <span class="sym"><b>석양</b><span>= 고려의 국력 (패망·쇠락)</span></span>
+      <span class="arrow">→</span>
+      <span class="sym"><b>갈 곳 몰라</b><span>= 지식인의 고뇌·회한</span></span>
+    </div>
+    <div class="quiz-line"><b>초장</b> 백설↔구름 = 고려 말 <span class="blank" data-a="혼란스러운 정권 교체">혼란스러운 정권 교체</span> 상황 암시 / <b>중장</b> "피엿는고" = 의문형 어미 → 매화(우국지사)가 <span class="blank" data-a="나타나지 않음">나타나지 않음</span>을 한탄 / <b>종장</b> 석양에 홀로 = 고려의 패망을 보는 화자의 <span class="blank" data-a="고뇌·회한">고뇌·회한</span><span class="tip">← 클릭!</span></div>
+    <div class="quiz-line"><b>주제</b> : 고려의 국운 쇠퇴(패망)에 대한 한탄 = <span class="blank" data-a="우국지정(憂國之情)">우국지정(憂國之情)</span> / 어휘 : <span class="blank" data-a="잦아진">잦아진</span>=고르게 쌓인 / <span class="blank" data-a="머흐레라">머흐레라</span>=뒤덮여 있으라 / <span class="blank" data-a="반가온">반가온</span>=보고 싶고 그리운<span class="tip">← 클릭!</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 9. 종합 비교 ═══════════ -->
+<section class="piece" id="p9" data-piece="종합비교">
+  <div class="piece-head">
+    <div>
+      <span class="piece-no">종합 · 비교 문제 대비</span>
+      <h2 class="piece-title">가난 · 운명 3종 비교 <small>+ 서술 특징 모음</small></h2>
+      <div class="meta-tags">
+        <span class="tag t-red">빨간 펜으로 강조된 삼각 비교 ★★★</span>
+      </div>
+    </div>
+    <button class="done-btn" aria-pressed="false"><span class="box"></span>외웠다!</button>
+  </div>
+  <div class="piece-body">
+
+    <span class="block-label">가난 · 운명에 대한 세 화자의 태도</span>
+    <div class="versus">
+      <div class="vs-card vs-c1">
+        <h4>탄궁가 <small style="opacity:.7">정훈</small></h4>
+        <span class="stance">체념적 수용</span>
+        <ul>
+          <li>몰락한 양반의 가난 탄식</li>
+          <li>고사 인용 · 설의법 · 궁귀 의인화</li>
+          <li>"빈천도 내 분이어니" = 하늘이 정한 가난을 분수로 받아들임</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-c2">
+        <h4>남신의주 유동 박시봉 방 <small style="opacity:.7">백석</small></h4>
+        <span class="stance">운명 인식 후 극복 의지</span>
+        <ul>
+          <li>'그러나' 시상 전환 (절망→희망)</li>
+          <li>갈매나무 = 객관적 상관물</li>
+          <li>맑고 굳게 살겠다는 새 삶 다짐</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-c3">
+        <h4>만흥 <small style="opacity:.7">윤선도</small></h4>
+        <span class="stance">안분지족 · 안빈낙도</span>
+        <ul>
+          <li>[자연] VS [세속] 대비</li>
+          <li>임천한흥에 대한 자부심·만족감</li>
+          <li>임금 은혜 = 유교적 충의</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-row"><span class="who green">팁</span><p>셋 다 <span class="hl">"운명/처지를 어떻게 받아들이나"</span>로 수렴 — 차이는 <b class="pen-red">수용 뒤의 태도</b>(체념 vs 극복 vs 즐김)! 탄식 단계까지는 탄궁가와 백석이 비슷.</p></div>
+
+    <span class="block-label">소설 2편 서술 특징 최종 비교</span>
+    <table class="mem">
+      <tr><th></th><th>고향 (현진건)</th><th>노찬성과 에반 (김애란)</th></tr>
+      <tr><td>시점</td><td><span class="hl">1인칭 관찰자 시점</span> — '나'의 인식 변화로 주제</td><td><span class="hl">전지적 작가 시점</span> — 심리 직접 제시</td></tr>
+      <tr><td>구성</td><td><span class="hl">액자식 구성</span> + 아리랑 결말(사회상 집약)</td><td><span class="hl">열린 결말</span>(여운 + 독자의 능동성) + 복선</td></tr>
+      <tr><td>주제</td><td>일제 수탈 → 민족의 비참한 삶</td><td>책임과 용서, 관계에 대한 성찰</td></tr>
+      <tr><td>공통</td><td colspan="2">비극을 <b>직접 서술하지 않음</b> · 소재의 상징성 · 사회 문제를 개인 서사로 풀어냄</td></tr>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="hand">준서 화이팅!! 시험 잘 봐 🔥</span>
+  백석 · 현진건 · 김애란 · 정철 · 윤선도 · 정훈 · 우탁 · 이색 — 59장 필기 기반 암기장
+</footer>
+
+</div>
+<script>
+(function(){
+  /* 탭 생성 */
+  var pieces=[].slice.call(document.querySelectorAll('section.piece'));
+  var row=document.getElementById('tabRow');
+  var dotColors=['#D8402F','#2456A6','#3E7A3E','#B07A1F','#7A4A8F','#C2553A','#2E7D74','#4A5B8C','#33302A'];
+  pieces.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.className='tab';
+    b.innerHTML='<span class="dot" style="background:'+dotColors[i%9]+'"></span>'+s.dataset.piece;
+    b.addEventListener('click',function(){s.scrollIntoView({behavior:'smooth',block:'start'});});
+    row.appendChild(b);
+  });
+  var tabs=[].slice.call(row.children);
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var i=pieces.indexOf(e.target);
+        tabs.forEach(function(t,j){t.classList.toggle('active',j===i);});
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  pieces.forEach(function(s){obs.observe(s);});
+
+  /* 진도 체크 (localStorage, 실패 시 메모리) */
+  var KEY='final-lit-memorizer';
+  var store={get:function(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return mem; }},set:function(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){mem=v;}}};
+  var mem={};
+  var doneBtns=[].slice.call(document.querySelectorAll('.done-btn'));
+  function refresh(){
+    var d=store.get(),n=0;
+    pieces.forEach(function(s,i){
+      var on=!!d[s.id];
+      doneBtns[i].classList.toggle('on',on);
+      doneBtns[i].setAttribute('aria-pressed',on);
+      doneBtns[i].querySelector('.box').textContent=on?'✓':'';
+      if(on)n++;
+    });
+    document.getElementById('doneCount').textContent=n+' / '+pieces.length;
+    document.getElementById('doneBar').style.width=(100*n/pieces.length)+'%';
+  }
+  doneBtns.forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+      var d=store.get();
+      d[pieces[i].id]=!d[pieces[i].id];
+      store.set(d);refresh();
+    });
+  });
+  refresh();
+
+  /* 뒤집기 카드 */
+  [].slice.call(document.querySelectorAll('.flip')).forEach(function(f){
+    function go(){f.classList.toggle('flipped');}
+    f.addEventListener('click',go);
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+
+  /* 빈칸 퀴즈 */
+  [].slice.call(document.querySelectorAll('.blank')).forEach(function(b){
+    function go(){b.classList.toggle('revealed');}
+    b.addEventListener('click',function(e){e.stopPropagation();go();});
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    b.setAttribute('tabindex','0');
+    b.setAttribute('role','button');
+    b.setAttribute('aria-label','빈칸 정답 보기');
+  });
+})();
+</script>
+</body>
+</html>
